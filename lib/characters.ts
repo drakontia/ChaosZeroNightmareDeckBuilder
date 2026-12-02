@@ -2,6 +2,26 @@ import { Character, ElementType, JobType } from "@/types";
 
 export const CHARACTERS: Character[] = [
   {
+    id: "dahlia",
+    name: "character.dahlia",
+    rarity: "★5",
+    job: JobType.HUNTER,
+    element: ElementType.JUSTICE,
+    imgUrl: "/images/characters/character_dahlia.png",
+    startingCards: [
+      "dahlia_starting_1",
+      "dahlia_starting_2",
+      "dahlia_starting_3",
+      "dahlia_starting_4",
+    ],
+    hiramekiCards: [
+      "dahlia_hirameki_1",
+      "dahlia_hirameki_2",
+      "dahlia_hirameki_3",
+      "dahlia_hirameki_4",
+    ],
+  },
+  {
     id: "blazebell",
     name: "character.blazebell",
     rarity: "★5",
