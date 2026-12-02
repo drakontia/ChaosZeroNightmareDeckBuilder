@@ -6,6 +6,18 @@ import { CHARACTERS } from "@/lib/characters";
 import { CHARACTER_CARDS } from "@/lib/character-cards";
 
 describe("Dahlia character", () => {
+  it("keeps status labels out of Dahlia card descriptions", () => {
+    const character = CHARACTERS.find((candidate) => candidate.id === "dahlia");
+    const cardIds = [...(character?.startingCards ?? []), ...(character?.hiramekiCards ?? [])];
+
+    for (const id of cardIds) {
+      const card = CHARACTER_CARDS.find((candidate) => candidate.id === id);
+      for (const variation of card?.hiramekiVariations ?? []) {
+        expect(variation.description).not.toMatch(/^\[(?:明暗|唯一|終極|粉砕|開戦|開幕|主導|保存)/);
+      }
+    }
+  });
+
   it("dahlia exists in CHARACTERS", () => {
     const character = CHARACTERS.find((candidate) => candidate.id === "dahlia");
 
@@ -67,12 +79,13 @@ describe("Dahlia character", () => {
       expect(card?.isBasicCard).toBe(true);
     });
 
-    it("ブルームチャージ has INITIATION and UNIQUE statuses and Lv1-Lv5 variations", () => {
+    it("ブルームチャージ is UPGRADE with PREMIERE and UNIQUE statuses and Lv1-Lv5 variations", () => {
       const card = CHARACTER_CARDS.find((candidate) => candidate.id === "dahlia_starting_4");
 
-      expect(card?.category).toBe(CardCategory.SKILL);
+      expect(card?.category).toBe(CardCategory.UPGRADE);
       expect(card?.isBasicCard).toBe(false);
-      expect(card?.statuses).toContain(CardStatus.INITIATION);
+      expect(card?.statuses).not.toContain(CardStatus.INITIATION);
+      expect(card?.statuses).toContain(CardStatus.PREMIERE);
       expect(card?.statuses).toContain(CardStatus.UNIQUE);
       expect(card?.hiramekiVariations).toHaveLength(6);
 
@@ -119,6 +132,16 @@ describe("Dahlia character", () => {
       expect(card?.category).toBe(CardCategory.SKILL);
       expect(card?.statuses).toContain(CardStatus.UNIQUE);
       expect(card?.hiramekiVariations).toHaveLength(6);
+      expect(
+        card?.hiramekiVariations.map((variation) => variation.category ?? card.category),
+      ).toEqual([
+        CardCategory.SKILL,
+        CardCategory.SKILL,
+        CardCategory.UPGRADE,
+        CardCategory.UPGRADE,
+        CardCategory.UPGRADE,
+        CardCategory.UPGRADE,
+      ]);
     });
 
     it("プロミスVOW is ATTACK with PULVERIZE, BIND, and RETAIN and only Lv0", () => {
