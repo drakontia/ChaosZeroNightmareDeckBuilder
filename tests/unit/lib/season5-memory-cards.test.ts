@@ -9,14 +9,16 @@ import { CHARACTERS } from "@/lib/characters";
 import { calculateFaintMemory } from "@/lib/calculateFaintMemory";
 import { getCardInfo } from "@/lib/deck-utils";
 import { decodeDeckShare, encodeDeckShare } from "@/lib/deck-share";
-import { SEASON5_MEMORY_CARDS, SEASON5_SHARED_CARDS } from "@/lib/cards/season5-cards";
 import {
-  CardCategory,
-  CardStatus,
-  CardType,
-  type Deck,
-  type DeckCard,
-} from "@/types";
+  SEASON5_CARD_TRANSLATIONS,
+  SEASON5_MEMORY_CARDS,
+  SEASON5_SHARED_CARDS,
+} from "@/lib/cards/season5-cards";
+import jaCards from "@/messages/ja/cards.json";
+import enCards from "@/messages/en/cards.json";
+import zhCards from "@/messages/zh/cards.json";
+import koCards from "@/messages/ko/cards.json";
+import { CardCategory, CardStatus, CardType, type Deck, type DeckCard } from "@/types";
 
 function toDeckCard(index: number): DeckCard {
   const card = SEASON5_MEMORY_CARDS[index];
@@ -75,6 +77,33 @@ describe("Season 5 shared and memory cards", () => {
     for (const imagePath of imagePaths) {
       expect(imagePath).toMatch(/^\/images\/cards\/season5\//);
       expect(existsSync(join(process.cwd(), "public", imagePath.slice(1)))).toBe(true);
+    }
+  });
+
+  it("keeps season 5 names and descriptions aligned across all locales", () => {
+    const localeMessages = {
+      ja: jaCards.cards,
+      en: enCards.cards,
+      zh: zhCards.cards,
+      ko: koCards.cards,
+    };
+
+    for (const [locale, exportedCards] of Object.entries(SEASON5_CARD_TRANSLATIONS)) {
+      const messages = localeMessages[locale as keyof typeof localeMessages];
+      for (const [cardId, translation] of Object.entries(exportedCards)) {
+        const message = Object.entries(messages).find(([id]) => id === cardId)?.[1];
+        expect(message, `${locale}:${cardId}`).toBeDefined();
+        if (
+          !message ||
+          typeof message !== "object" ||
+          !("name" in message) ||
+          !("descriptions" in message)
+        ) {
+          throw new Error(`Missing season 5 translation: ${locale}:${cardId}`);
+        }
+        expect(message.name).toBe(translation.name);
+        expect(message.descriptions).toEqual(translation.descriptions);
+      }
     }
   });
 
