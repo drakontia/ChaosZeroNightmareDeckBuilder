@@ -40,9 +40,11 @@ describe("Rossweisse character", () => {
 
     expect(CardStatus.EQUILUX).toBe("equilux");
     expect(card?.statuses).toContain(CardStatus.EQUILUX);
-    expect(card?.hiramekiVariations.every((variation) => variation.statuses?.includes(CardStatus.EQUILUX))).toBe(
-      true,
-    );
+    expect(
+      card?.hiramekiVariations.every((variation) =>
+        variation.statuses?.includes(CardStatus.EQUILUX),
+      ),
+    ).toBe(true);
   });
 
   it("has names and all card translation keys in every locale", () => {
@@ -172,6 +174,7 @@ describe("Rossweisse character", () => {
       expect(card?.hiramekiVariations).toHaveLength(6);
       expect(card?.hiramekiVariations[5]?.cost).toBe(2);
       expect(card?.hiramekiVariations[5]?.statuses).toContain(CardStatus.PULVERIZE);
+      expect(card?.hiramekiVariations[4]?.description).not.toContain("純粋");
     });
 
     it("registers キルケンの使徒 as a unique opening skill without hirameki", () => {
