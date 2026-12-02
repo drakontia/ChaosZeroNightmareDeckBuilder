@@ -231,7 +231,12 @@ const memoryThemes: MemoryTheme[] = [
   },
   {
     id: "kaleidoscope",
-    name: { ja: "記憶：万華鏡", en: "Memory: Kaleidoscope", zh: "记忆：万花筒", ko: "기억: 만화경" },
+    name: {
+      ja: "記憶：万華鏡",
+      en: "Memory: Kaleidoscope",
+      zh: "记忆：万花筒",
+      ko: "기억: 만화경",
+    },
     trigger: {
       ja: "1ターンの間、味方の持続ダメージ効果3回発動時、",
       en: "For 1 turn, when allied damage-over-time effects activate 3 times, ",
@@ -269,6 +274,22 @@ const memoryThemes: MemoryTheme[] = [
       en: "Allies' damage increases by 15%.",
       zh: "友方伤害量增加15%。",
       ko: "아군 피해량 15% 증가",
+    },
+  },
+  {
+    id: "promise",
+    name: { ja: "記憶：約束", en: "Memory: Promise", zh: "记忆：约定", ko: "기억: 약속" },
+    trigger: {
+      ja: "山札に結束カード生成時、",
+      en: "When a Bond card is generated into the deck, ",
+      zh: "羁绊卡生成至牌库时，",
+      ko: "덱에 결속 카드 생성 시,",
+    },
+    additionalEffect: {
+      ja: "味方の正義属性攻撃カード会心ダメージ+15%(重複不可)",
+      en: "Allies' Justice Attack card Critical Damage increases by 15% (does not stack).",
+      zh: "友方正义属性攻击卡暴击伤害+15%（不可叠加）",
+      ko: "아군 정의 속성 공격 카드의 치명타 피해 +15% (중첩 불가)",
     },
   },
 ];
@@ -348,14 +369,14 @@ export const SEASON5_SHARED_CARDS: CznCard[] = sharedCardDefinitions.map((defini
 
 export const SEASON5_MEMORY_CARDS: CznCard[] = memoryThemes.flatMap((theme) =>
   effectFamilies.map((effect) => {
-    const descriptions = [1, 2, 3, 4].map((level) =>
-      memoryDescription(theme, effect, level, "ja"),
+    const descriptions = [1, 2, 3, 4].map((level) => memoryDescription(theme, effect, level, "ja"));
+    const memoryLevelVariations: MemoryLevelVariation[] = descriptions.map(
+      (description, index) => ({
+        level: (index + 1) as MemoryLevelVariation["level"],
+        cost: 0,
+        description,
+      }),
     );
-    const memoryLevelVariations: MemoryLevelVariation[] = descriptions.map((description, index) => ({
-      level: (index + 1) as MemoryLevelVariation["level"],
-      cost: 0,
-      description,
-    }));
 
     return {
       id: `season5_memory_${theme.id}_${effect.id}`,
