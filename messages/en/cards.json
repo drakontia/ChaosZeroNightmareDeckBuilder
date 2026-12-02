@@ -4334,6 +4334,42 @@
         "3": "When an allied Basic card is duplicated, allies' damage increases by 7%(once per turn, twice per battle) Allies' damage increases by 15%.",
         "4": "When an allied Basic card is duplicated, allies' damage increases by 8%(once per turn, twice per battle) Allies' damage increases by 15%."
       }
+    },
+    "season5_memory_promise_self_attack": {
+      "name": "Memory: Promise",
+      "descriptions": {
+        "1": "When a Bond card is generated into the deck, your Attack increases by 7%(once per turn, twice per battle) Allies' Justice Attack card Critical Damage increases by 15% (does not stack).",
+        "2": "When a Bond card is generated into the deck, your Attack increases by 8%(once per turn, twice per battle) Allies' Justice Attack card Critical Damage increases by 15% (does not stack).",
+        "3": "When a Bond card is generated into the deck, your Attack increases by 9%(once per turn, twice per battle) Allies' Justice Attack card Critical Damage increases by 15% (does not stack).",
+        "4": "When a Bond card is generated into the deck, your Attack increases by 10%(once per turn, twice per battle) Allies' Justice Attack card Critical Damage increases by 15% (does not stack)."
+      }
+    },
+    "season5_memory_promise_self_damage": {
+      "name": "Memory: Promise",
+      "descriptions": {
+        "1": "When a Bond card is generated into the deck, your damage increases by 9%(once per turn, twice per battle) Allies' Justice Attack card Critical Damage increases by 15% (does not stack).",
+        "2": "When a Bond card is generated into the deck, your damage increases by 11%(once per turn, twice per battle) Allies' Justice Attack card Critical Damage increases by 15% (does not stack).",
+        "3": "When a Bond card is generated into the deck, your damage increases by 13%(once per turn, twice per battle) Allies' Justice Attack card Critical Damage increases by 15% (does not stack).",
+        "4": "When a Bond card is generated into the deck, your damage increases by 15%(once per turn, twice per battle) Allies' Justice Attack card Critical Damage increases by 15% (does not stack)."
+      }
+    },
+    "season5_memory_promise_allied_attack": {
+      "name": "Memory: Promise",
+      "descriptions": {
+        "1": "When a Bond card is generated into the deck, allies' Attack increases by 3%(once per turn, twice per battle) Allies' Justice Attack card Critical Damage increases by 15% (does not stack).",
+        "2": "When a Bond card is generated into the deck, allies' Attack increases by 4%(once per turn, twice per battle) Allies' Justice Attack card Critical Damage increases by 15% (does not stack).",
+        "3": "When a Bond card is generated into the deck, allies' Attack increases by 5%(once per turn, twice per battle) Allies' Justice Attack card Critical Damage increases by 15% (does not stack).",
+        "4": "When a Bond card is generated into the deck, allies' Attack increases by 6%(once per turn, twice per battle) Allies' Justice Attack card Critical Damage increases by 15% (does not stack)."
+      }
+    },
+    "season5_memory_promise_allied_damage": {
+      "name": "Memory: Promise",
+      "descriptions": {
+        "1": "When a Bond card is generated into the deck, allies' damage increases by 5%(once per turn, twice per battle) Allies' Justice Attack card Critical Damage increases by 15% (does not stack).",
+        "2": "When a Bond card is generated into the deck, allies' damage increases by 6%(once per turn, twice per battle) Allies' Justice Attack card Critical Damage increases by 15% (does not stack).",
+        "3": "When a Bond card is generated into the deck, allies' damage increases by 7%(once per turn, twice per battle) Allies' Justice Attack card Critical Damage increases by 15% (does not stack).",
+        "4": "When a Bond card is generated into the deck, allies' damage increases by 8%(once per turn, twice per battle) Allies' Justice Attack card Critical Damage increases by 15% (does not stack)."
+      }
     }
   }
 }

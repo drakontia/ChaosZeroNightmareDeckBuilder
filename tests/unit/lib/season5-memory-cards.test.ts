@@ -73,7 +73,7 @@ describe("Season 5 shared and memory cards", () => {
     ];
 
     expect(cards.every((card) => Boolean(card.imgUrl))).toBe(true);
-    expect(imagePaths).toHaveLength(20);
+    expect(imagePaths).toHaveLength(21);
     for (const imagePath of imagePaths) {
       expect(imagePath).toMatch(/^\/images\/cards\/season5\//);
       expect(existsSync(join(process.cwd(), "public", imagePath.slice(1)))).toBe(true);
@@ -107,9 +107,9 @@ describe("Season 5 shared and memory cards", () => {
     }
   });
 
-  it("registers 40 memory choices with four levels and the required status", () => {
-    expect(SEASON5_MEMORY_CARDS).toHaveLength(40);
-    expect(new Set(SEASON5_MEMORY_CARDS.map((card) => card.id)).size).toBe(40);
+  it("registers 44 memory choices with four levels and the required status", () => {
+    expect(SEASON5_MEMORY_CARDS).toHaveLength(44);
+    expect(new Set(SEASON5_MEMORY_CARDS.map((card) => card.id)).size).toBe(44);
 
     for (const card of SEASON5_MEMORY_CARDS) {
       expect(card.type).toBe(CardType.SHARED);
@@ -117,6 +117,44 @@ describe("Season 5 shared and memory cards", () => {
       expect(card.isMemoryCard).toBe(true);
       expect(card.statuses).toEqual([CardStatus.MEMORY, CardStatus.PREMIERE]);
       expect(card.memoryLevelVariations?.map(({ level }) => level)).toEqual([1, 2, 3, 4]);
+    }
+  });
+
+  it("includes the Promise memory card with all four effects and levels", () => {
+    const promiseCards = SEASON5_MEMORY_CARDS.filter((card) =>
+      card.id.startsWith("season5_memory_promise_"),
+    );
+
+    expect(promiseCards.map((card) => card.id)).toEqual([
+      "season5_memory_promise_self_attack",
+      "season5_memory_promise_self_damage",
+      "season5_memory_promise_allied_attack",
+      "season5_memory_promise_allied_damage",
+    ]);
+
+    const expectedAmounts = {
+      self_attack: [7, 8, 9, 10],
+      self_damage: [9, 11, 13, 15],
+      allied_attack: [3, 4, 5, 6],
+      allied_damage: [5, 6, 7, 8],
+    } as const;
+
+    for (const card of promiseCards) {
+      const effectId = card.id.replace(
+        "season5_memory_promise_",
+        "",
+      ) as keyof typeof expectedAmounts;
+      expect(card.name).toBe("記憶：約束");
+      expect(card.imgUrl).toBe("/images/cards/season5/memory_promise.png");
+      expect(card.memoryLevelVariations).toHaveLength(4);
+      for (const variation of card.memoryLevelVariations ?? []) {
+        expect(variation.description).toContain(
+          `${expectedAmounts[effectId][variation.level - 1]}%`,
+        );
+        expect(variation.description).toContain(
+          "味方の正義属性攻撃カード会心ダメージ+15%(重複不可)",
+        );
+      }
     }
   });
 
