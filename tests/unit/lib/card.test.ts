@@ -2,6 +2,7 @@ import { describe, it, expect } from "vite-plus/test";
 import {
   getAddableCards,
   getCardById,
+  getCardsByIds,
   getCharacterHiramekiCards,
   getCharacterStartingCards,
   CARDS,
@@ -14,6 +15,12 @@ describe("card helpers", () => {
   it("getCardById returns a card when it exists", () => {
     const card = getCardById("shared_01");
     expect(card).toBeDefined();
+  });
+
+  it("getCardsByIds resolves cards in input order and skips missing IDs", () => {
+    expect(
+      getCardsByIds(["monster_01", "missing_card", "shared_01"]).map((card) => card.id),
+    ).toEqual(["monster_01", "shared_01"]);
   });
 
   it("getCharacterStartingCards resolves valid cards", () => {
