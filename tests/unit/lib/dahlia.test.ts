@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it, expect } from "vite-plus/test";
 import { CardCategory, CardStatus, CardType, ElementType, JobType } from "@/types";
 import { CHARACTERS } from "@/lib/characters";
@@ -18,6 +20,18 @@ describe("Dahlia character", () => {
 
     expect(character?.startingCards).toHaveLength(4);
     expect(character?.hiramekiCards).toHaveLength(4);
+  });
+
+  it("resolves every Dahlia card image to an existing public asset", () => {
+    const character = CHARACTERS.find((candidate) => candidate.id === "dahlia");
+    const cardIds = [...(character?.startingCards ?? []), ...(character?.hiramekiCards ?? [])];
+
+    expect(cardIds).toHaveLength(8);
+    for (const id of cardIds) {
+      const card = CHARACTER_CARDS.find((candidate) => candidate.id === id);
+      expect(card?.imgUrl).toBeTruthy();
+      expect(existsSync(join(process.cwd(), "public", card?.imgUrl ?? "")), id).toBe(true);
+    }
   });
 
   describe("starting cards", () => {
