@@ -22,7 +22,7 @@ export const CHARACTER_CARDS: CznCard[] = (
       statuses: [],
       isBasicCard: true,
       isStartingCard: true,
-      imgUrl: "/images/cards/card_placeholder.png",
+      imgUrl: "/images/cards/ethea_starting_1.png",
       hiramekiVariations: [{ level: 0, cost: 1, description: "防御依存ダメージ100%" }],
     },
     {
@@ -33,7 +33,7 @@ export const CHARACTER_CARDS: CznCard[] = (
       statuses: [],
       isBasicCard: true,
       isStartingCard: true,
-      imgUrl: "/images/cards/card_placeholder.png",
+      imgUrl: "/images/cards/ethea_starting_2.png",
       hiramekiVariations: [{ level: 0, cost: 1, description: "治癒100%" }],
     },
     {
@@ -44,7 +44,7 @@ export const CHARACTER_CARDS: CznCard[] = (
       statuses: [],
       isBasicCard: true,
       isStartingCard: true,
-      imgUrl: "/images/cards/card_placeholder.png",
+      imgUrl: "/images/cards/ethea_starting_3.png",
       hiramekiVariations: [{ level: 0, cost: 1, description: "治癒100%" }],
     },
     {
@@ -55,7 +55,7 @@ export const CHARACTER_CARDS: CznCard[] = (
       statuses: [],
       isBasicCard: false,
       isStartingCard: true,
-      imgUrl: "/images/cards/card_placeholder.png",
+      imgUrl: "/images/cards/ethea_starting_4.png",
       hiramekiVariations: [
         { level: 0, cost: 1, description: "防御依存ダメージ100%\n山札にやんちゃモードを2枚生成\n連続：コスト1減少" },
         { level: 1, cost: 1, description: "防御依存ダメージ100%\n山札にやんちゃモードを3枚生成\n連続：コスト1減少" },
@@ -73,7 +73,7 @@ export const CHARACTER_CARDS: CznCard[] = (
       statuses: [CardStatus.UNIQUE, CardStatus.INITIATION],
       isBasicCard: false,
       isStartingCard: false,
-      imgUrl: "/images/cards/card_placeholder.png",
+      imgUrl: "/images/cards/ethea_hirameki_1.png",
       hiramekiVariations: [
         { level: 0, cost: 0, description: "鑑別2ターン開始時、鑑別1\n自分の状態異常カード使用時、そのカードのコストに応じてアクションポイント1獲得（各ターン1回）", statuses: [CardStatus.UNIQUE, CardStatus.INITIATION] },
         { level: 1, cost: 0, description: "鑑別3\nターン開始時、鑑別1\n状態異常カード使用時、そのカードのコストに応じてアクションポイント1獲得（各ターン2回）", statuses: [CardStatus.UNIQUE, CardStatus.INITIATION] },
@@ -91,7 +91,7 @@ export const CHARACTER_CARDS: CznCard[] = (
       statuses: [],
       isBasicCard: false,
       isStartingCard: false,
-      imgUrl: "/images/cards/card_placeholder.png",
+      imgUrl: "/images/cards/ethea_hirameki_2.png",
       hiramekiVariations: [
         { level: 0, cost: 0, description: "ドロー2\nやんちゃモードを1枚生成" },
         { level: 1, cost: 0, description: "ドロー2\nやんちゃモードを1枚生成、そのカードに連携付与" },
@@ -109,7 +109,7 @@ export const CHARACTER_CARDS: CznCard[] = (
       statuses: [],
       isBasicCard: false,
       isStartingCard: false,
-      imgUrl: "/images/cards/card_placeholder.png",
+      imgUrl: "/images/cards/ethea_hirameki_3.png",
       hiramekiVariations: [
         { level: 0, cost: 1, description: "手札のコストが最も高いカードのコストに応じて治癒100%\n連続：コスト1減少、自分のカードドロー1" },
         { level: 1, cost: 1, description: "手札のコストが最も高いカードのコストに応じて治癒150%\n連続：コスト1減少、自分のカードドロー2" },
@@ -127,7 +127,7 @@ export const CHARACTER_CARDS: CznCard[] = (
       statuses: [CardStatus.UNIQUE, CardStatus.RETAIN],
       isBasicCard: false,
       isStartingCard: false,
-      imgUrl: "/images/cards/card_placeholder.png",
+      imgUrl: "/images/cards/ethea_hirameki_4.png",
       hiramekiVariations: [
         { level: 0, cost: 1, description: "シールド300%\n手札と山札からやんちゃモードを6枚まで起動", statuses: [CardStatus.UNIQUE, CardStatus.RETAIN] },
       ],

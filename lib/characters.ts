@@ -7,7 +7,7 @@ export const CHARACTERS: Character[] = [
     rarity: "★5",
     job: JobType.CONTROLLER,
     element: ElementType.VOID,
-    imgUrl: "/images/characters/character_placeholder.png", // TODO: エーテアのキャラクター画像追加
+    imgUrl: "/images/characters/character_ethea.png", // TODO: エーテアのキャラクター画像追加
     startingCards: [
       "ethea_starting_1",
       "ethea_starting_2",
