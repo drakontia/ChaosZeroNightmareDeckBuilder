@@ -162,7 +162,14 @@ export function getCardInfo(
 }
 
 // Sort cards by type: Character (Starting -> Hirameki) -> Shared -> Monster -> Forbidden
+const sortedDeckCardsCache = new WeakMap<DeckCard[], DeckCard[]>();
+
 export function sortDeckCards(cards: DeckCard[]): DeckCard[] {
+  const cached = sortedDeckCardsCache.get(cards);
+  if (cached) {
+    return cached;
+  }
+
   const typeOrder: Record<CardType, number> = {
     [CardType.CHARACTER]: 1,
     [CardType.SHARED]: 2,
@@ -170,7 +177,7 @@ export function sortDeckCards(cards: DeckCard[]): DeckCard[] {
     [CardType.FORBIDDEN]: 4,
   };
 
-  return [...cards].sort((a, b) => {
+  const sorted = [...cards].sort((a, b) => {
     // First sort by card type
     const typeComparison = typeOrder[a.type] - typeOrder[b.type];
     if (typeComparison !== 0) {
@@ -190,4 +197,7 @@ export function sortDeckCards(cards: DeckCard[]): DeckCard[] {
     // Within same type and subtype, maintain stable order by id
     return a.id.localeCompare(b.id);
   });
+
+  sortedDeckCardsCache.set(cards, sorted);
+  return sorted;
 }

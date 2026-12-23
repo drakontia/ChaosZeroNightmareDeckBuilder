@@ -125,6 +125,22 @@ describe("DeckDisplay - Copied Card Feature", () => {
     cardFrameProps = [];
   });
 
+  it("does not rerender cards when props are unchanged", () => {
+    const card = createMockCard();
+    const ui = (
+      <DeckDisplay cards={[card]} egoLevel={0} hasPotential={false} {...mockHandlers} />
+    );
+    const { rerender } = renderWithIntl(ui);
+
+    rerender(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        {ui}
+      </NextIntlClientProvider>,
+    );
+
+    expect(cardFrameProps).toHaveLength(1);
+  });
+
   it('should display "copied" status for copied cards', () => {
     const copiedCard = createMockCard({
       deckId: "deck-copied",
