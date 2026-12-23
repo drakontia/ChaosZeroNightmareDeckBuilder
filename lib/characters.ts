@@ -2,6 +2,26 @@ import { Character, ElementType, JobType } from "@/types";
 
 export const CHARACTERS: Character[] = [
   {
+    id: "ethea",
+    name: "character.ethea",
+    rarity: "★5",
+    job: JobType.CONTROLLER,
+    element: ElementType.VOID,
+    imgUrl: "/images/characters/character_ethea.png", // TODO: エーテアのキャラクター画像追加
+    startingCards: [
+      "ethea_starting_1",
+      "ethea_starting_2",
+      "ethea_starting_3",
+      "ethea_starting_4",
+    ],
+    hiramekiCards: [
+      "ethea_hirameki_1",
+      "ethea_hirameki_2",
+      "ethea_hirameki_3",
+      "ethea_hirameki_4",
+    ],
+  },
+  {
     id: "dahlia",
     name: "character.dahlia",
     rarity: "★5",
