@@ -1,4 +1,5 @@
 "use client";
+import { memo, useMemo } from "react";
 import { useTranslations } from "next-intl";
 
 import { CardFrame } from "./CardFrame";
@@ -43,7 +44,7 @@ interface DeckDisplayProps {
   onUpdateMemoryLevel: (deckId: string, level: 1 | 2 | 3 | 4) => void;
 }
 
-export function DeckDisplay({
+export const DeckDisplay = memo(function DeckDisplay({
   cards,
   egoLevel,
   hasPotential,
@@ -64,7 +65,7 @@ export function DeckDisplay({
   const t = useTranslations();
 
   // Sort cards to maintain consistent order: Character (Starting -> Hirameki) -> Shared -> Monster -> Forbidden
-  const sortedCards = sortDeckCards(cards);
+  const sortedCards = useMemo(() => sortDeckCards(cards), [cards]);
 
   // name translation will be performed in CardFrame using ID
 
@@ -214,4 +215,4 @@ export function DeckDisplay({
       })}
     </div>
   );
-}
+});
