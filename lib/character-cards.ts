@@ -97,8 +97,8 @@ export const CHARACTER_CARDS: CznCard[] = (
         { level: 1, cost: 0, description: "ドロー2\nやんちゃモードを1枚生成、そのカードに連携付与" },
         { level: 2, cost: 0, description: "スキルカードドロー2\n山札にやんちゃモードを1枚生成" },
         { level: 3, cost: 0, description: "鑑別3\n次の1回の鑑別効果発動時、ごほうびシール3（重複不可）" },
-        { level: 4, cost: 0, description: "消滅\nドロー2\nカードを3枚まで破棄\n破棄した数に応じて抽出カートリッジを1枚生成", statuses: [CardStatus.EXHAUST] },
-        { level: 5, cost: 4, description: "唯一\nドロー2\nアクションポイント2獲得\n抽出カートリッジ発動時、このカード発動時までコスト1減少", statuses: [CardStatus.UNIQUE] },
+        { level: 4, cost: 0, description: "ドロー2\nカードを3枚まで破棄\n破棄した数に応じて抽出カートリッジを1枚生成", statuses: [CardStatus.EXHAUST] },
+        { level: 5, cost: 4, description: "ドロー2\nアクションポイント2獲得\n抽出カートリッジ発動時、このカード発動時までコスト1減少", statuses: [CardStatus.UNIQUE] },
       ],
     },
     {
@@ -113,10 +113,10 @@ export const CHARACTER_CARDS: CznCard[] = (
       hiramekiVariations: [
         { level: 0, cost: 1, description: "手札のコストが最も高いカードのコストに応じて治癒100%\n連続：コスト1減少、自分のカードドロー1" },
         { level: 1, cost: 1, description: "手札のコストが最も高いカードのコストに応じて治癒150%\n連続：コスト1減少、自分のカードドロー2" },
-        { level: 2, cost: 0, description: "消滅3\nすべての札置き場の状態異常カード5枚消滅", statuses: [CardStatus.EXHAUST3] },
+        { level: 2, cost: 0, description: "すべての札置き場の状態異常カード5枚消滅", statuses: [CardStatus.EXHAUST3] },
         { level: 3, cost: 1, description: "すべての札置き場から状態異常カードを1枚まで選択\n手札に移動後、自分の抽出カートリッジに変更\n連続：コスト1減少" },
         { level: 4, cost: 0, description: "手札の最も高いコストの状態異常カード1枚消滅\nそのカードのコストに応じてごほうびシール2" },
-        { level: 5, cost: 0, description: "保存\n手札から状態異常カードを2枚まで選択して自分の抽出カートリッジに変更\nそのカードの合計コストに応じて1ターンの間、空虚属性戦闘員のダメージ量10%増加（最大6重複）", statuses: [CardStatus.RETAIN] },
+        { level: 5, cost: 0, description: "手札から状態異常カードを2枚まで選択して自分の抽出カートリッジに変更\nそのカードの合計コストに応じて1ターンの間、空虚属性戦闘員のダメージ量10%増加（最大6重複）", statuses: [CardStatus.RETAIN] },
       ],
     },
     {

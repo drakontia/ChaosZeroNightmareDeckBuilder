@@ -82,6 +82,16 @@ describe("Ethea character", () => {
       expect(card?.hiramekiVariations[0].level).toBe(0);
     });
 
+    it("bracketed statuses are excluded from descriptions", () => {
+      const charge = CHARACTER_CARDS.find((c) => c.id === "ethea_hirameki_2");
+      const today = CHARACTER_CARDS.find((c) => c.id === "ethea_hirameki_3");
+
+      expect(charge?.hiramekiVariations.find((v) => v.level === 4)?.description).not.toMatch(/消滅/);
+      expect(charge?.hiramekiVariations.find((v) => v.level === 5)?.description).not.toMatch(/唯一/);
+      expect(today?.hiramekiVariations.find((v) => v.level === 2)?.description).not.toMatch(/消滅3/);
+      expect(today?.hiramekiVariations.find((v) => v.level === 5)?.description).not.toMatch(/保存/);
+    });
+
     it("EXHAUST3 status is available", () => {
       expect(CardStatus.EXHAUST3).toBe("exhaust3");
     });
