@@ -19,9 +19,15 @@ export const CARDS: CznCard[] = [...CHARACTER_CARDS, ...OTHER_CARDS];
 // ヘルパー関数 (Helper Functions)
 // ============================================================
 
+export function createCardLookup(cards: readonly CznCard[]): ReadonlyMap<string, CznCard> {
+  return new Map(cards.map((card) => [card.id, card]));
+}
+
+const CARD_LOOKUP = createCardLookup(CARDS);
+
 // Helper function to get card by ID
 export function getCardById(id: string): CznCard | undefined {
-  return CARDS.find((card) => card.id === id);
+  return CARD_LOOKUP.get(id);
 }
 
 // Helper function to get character's starting cards

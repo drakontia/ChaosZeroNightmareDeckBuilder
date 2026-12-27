@@ -5,12 +5,20 @@ import {
   getCharacterHiramekiCards,
   getCharacterStartingCards,
   CARDS,
+  createCardLookup,
 } from "@/lib/card";
 import { CHARACTERS } from "@/lib/characters";
 import { FORBIDDEN_CARDS } from "@/lib/cards/forbidden-cards";
 import { CardStatus, CardType, JobType } from "@/types";
 
 describe("card helpers", () => {
+  it("creates a reusable card lookup by id", () => {
+    const lookup = createCardLookup(CARDS);
+
+    expect(lookup.get("shared_01")).toBe(getCardById("shared_01"));
+    expect(lookup.get("missing_card")).toBeUndefined();
+  });
+
   it("getCardById returns a card when it exists", () => {
     const card = getCardById("shared_01");
     expect(card).toBeDefined();
