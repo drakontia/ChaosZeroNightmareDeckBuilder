@@ -1,6 +1,7 @@
 import { CardHeader, CardTitle, CardContent, Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { CardSelector } from "@/components/CardSelector";
+import { useMemo } from "react";
 import type { Character, CznCard, Deck, DeckCard } from "@/types";
 import { CardType } from "@/types";
 import { isSeason4CardId } from "@/lib/season4";
@@ -36,10 +37,14 @@ interface CardCatalogSectionProps {
 }
 
 export function CardCatalogSection(props: CardCatalogSectionProps) {
-  const presentHiramekiIds = new Set(
-    props.deck.cards
-      .filter((card) => card.type === CardType.CHARACTER || card.id.startsWith("persona_"))
-      .map((card) => card.id),
+  const presentHiramekiIds = useMemo(
+    () =>
+      new Set(
+        props.deck.cards
+          .filter((card) => card.type === CardType.CHARACTER || card.id.startsWith("persona_"))
+          .map((card) => card.id),
+      ),
+    [props.deck.cards],
   );
 
   return (

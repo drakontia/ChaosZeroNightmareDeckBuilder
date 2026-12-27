@@ -420,6 +420,30 @@ describe("getCardInfo", () => {
 });
 
 describe("sortDeckCards", () => {
+  it("returns the cached result for the same cards array", () => {
+    const cards: DeckCard[] = [
+      {
+        deckId: "shared-1",
+        id: "shared-card",
+        name: "Shared",
+        type: CardType.SHARED,
+        category: CardCategory.ATTACK,
+        statuses: [],
+        selectedHiramekiLevel: 0,
+        godHiramekiType: null,
+        godHiramekiEffectId: null,
+        selectedHiddenHiramekiId: null,
+        isBasicCard: false,
+        hiramekiVariations: [{ level: 0, cost: 1, description: "Base" }],
+      },
+    ];
+
+    const first = sortDeckCards(cards);
+    const second = sortDeckCards(cards);
+
+    expect(second).toBe(first);
+  });
+
   it("should place starting character cards before hirameki character cards", () => {
     const starting: DeckCard = {
       deckId: "start-1",
