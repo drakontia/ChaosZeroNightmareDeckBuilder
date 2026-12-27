@@ -14,6 +14,7 @@ import { OTHER_CARDS } from "./other-cards";
 // ============================================================
 
 export const CARDS: CznCard[] = [...CHARACTER_CARDS, ...OTHER_CARDS];
+const CARD_BY_ID: ReadonlyMap<string, CznCard> = new Map(CARDS.map((card) => [card.id, card]));
 
 // ============================================================
 // ヘルパー関数 (Helper Functions)
@@ -21,7 +22,16 @@ export const CARDS: CznCard[] = [...CHARACTER_CARDS, ...OTHER_CARDS];
 
 // Helper function to get card by ID
 export function getCardById(id: string): CznCard | undefined {
-  return CARDS.find((card) => card.id === id);
+  return CARD_BY_ID.get(id);
+}
+
+export function getCardsByIds(ids: Iterable<string>): CznCard[] {
+  const cards: CznCard[] = [];
+  for (const id of ids) {
+    const card = CARD_BY_ID.get(id);
+    if (card) cards.push(card);
+  }
+  return cards;
 }
 
 // Helper function to get character's starting cards
