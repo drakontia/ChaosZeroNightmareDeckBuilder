@@ -1,4 +1,5 @@
 "use client";
+import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 
 import { CardFrame } from "./CardFrame";
@@ -64,7 +65,7 @@ export function DeckDisplay({
   const t = useTranslations();
 
   // Sort cards to maintain consistent order: Character (Starting -> Hirameki) -> Shared -> Monster -> Forbidden
-  const sortedCards = sortDeckCards(cards);
+  const sortedCards = useMemo(() => sortDeckCards(cards), [cards]);
 
   // name translation will be performed in CardFrame using ID
 
